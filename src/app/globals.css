@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-rich-black: #0A0A0A;
+  --color-deep-charcoal: #1A1A1A;
+  --color-emerald: #2D6A4F;
+  --color-burgundy: #7A1E3D;
+  --color-navy: #1B3A5C;
+  --color-old-gold: #C9A84C;
+  --color-warm-white: #F5F0E8;
+  --color-muted-cream: #B8B0A0;
+
+  --font-display: "Playfair Display", serif;
+  --font-body: "Inter", sans-serif;
+  --font-accent: "Cormorant Garamond", serif;
+
+  --animate-fade-in: fade-in 1s ease-out forwards;
+  --animate-reveal: reveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-scale-in: scale-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes reveal {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0 0 0 0); }
+  }
+
+  @keyframes scale-in {
+    from { transform: scale(1.05); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  @keyframes drift {
+    0%, 100% { transform: translate(-15%, -15%); }
+    25% { transform: translate(15%, -15%); }
+    50% { transform: translate(15%, 15%); }
+    75% { transform: translate(-15%, 15%); }
+  }
+}
+
+@layer base {
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: var(--color-rich-black);
+    color: var(--color-warm-white);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--color-old-gold);
+    color: var(--color-rich-black);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-old-gold);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  .mask-reveal {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .mask-reveal.is-visible {
+    clip-path: inset(0 0 0 0);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
